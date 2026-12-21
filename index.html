@@ -1168,7 +1168,7 @@
 
                 <!-- Text Engraving -->
                 <div id="text-options" class="engraving-type-options" style="display: none;">
-                    <p>Enter text for each switch (max 6 characters):</p>
+                    <p>Enter text for each switch (max 10 characters):</p>
                     <div class="text-input-grid" id="text-inputs-container">
                         <!-- Text inputs will be dynamically generated -->
                     </div>
@@ -1184,7 +1184,7 @@
 
                 <!-- Text With Icon Engraving (hidden by default) -->
                 <div id="textWithIcon-options" class="engraving-type-options" style="display: none;">
-                    <p>Select icons and enter text for each switch (max 6 characters):</p>
+                    <p>Select icons and enter text for each switch (max 10 characters):</p>
                     <div class="icon-grid" id="textWithIcon-inputs-container">
                         <!-- Will be dynamically generated -->
                     </div>
@@ -1574,7 +1574,7 @@ function updateEngravingInputs() {
         textItem.className = 'text-input-item';
         textItem.innerHTML = `
             <div class="text-input-label">Switch ${i}</div>
-           <input type="text" class="text-input" data-position="${i}" placeholder="Enter text..." maxlength="6" value="${escapeHtml(currentConfig.texts[i] || '')}">
+           <input type="text" class="text-input" data-position="${i}" placeholder="Enter text..." maxlength="10" value="${escapeHtml(currentConfig.texts[i] || '')}">
         `;
         textContainer.appendChild(textItem);
 
@@ -1611,14 +1611,14 @@ function updateEngravingInputs() {
             if (hasIcon) {
                 textWithIconOption.innerHTML = `
                     <img src="${existingData.iconPath}" alt="Icon ${i}" class="icon-preview-small textWithIcon-icon">
-                   <input type="text" class="text-input textWithIcon-text-input" data-text-position="${i}" placeholder="Enter text..." maxlength="6" value="${escapeHtml(textValue)}">
+                   <input type="text" class="text-input textWithIcon-text-input" data-text-position="${i}" placeholder="Enter text..." maxlength="10" value="${escapeHtml(textValue)}">
                     <div class="icon-text">Switch ${i}</div>
                 `;
                 textWithIconOption.classList.add('selected');
             } else {
                 textWithIconOption.innerHTML = `
                     <div class="icon-plus textWithIcon-plus">+</div>
-                    <input type="text" class="text-input textWithIcon-text-input" data-text-position="${i}" placeholder="Enter text..." maxlength="6" value="${escapeHtml(textValue)}">
+                    <input type="text" class="text-input textWithIcon-text-input" data-text-position="${i}" placeholder="Enter text..." maxlength="10" value="${escapeHtml(textValue)}">
                     <div class="icon-text">Switch ${i}</div>
                 `;
             }
@@ -1942,7 +1942,7 @@ function openIconModal() {
                         const textValue = currentConfig.textWithIcons[currentIconPosition].text || '';
                         option.innerHTML = `
                     <img src="${iconPath}" alt="Icon ${iconNumber}" class="icon-preview-small textWithIcon-icon" onerror="this.onerror=null; this.src='${fallbackSVG}'">
-                   <input type="text" class="text-input textWithIcon-text-input" data-text-position="${currentIconPosition}" placeholder="Enter text..." maxlength="6" value="${escapeHtml(textValue)}">
+                   <input type="text" class="text-input textWithIcon-text-input" data-text-position="${currentIconPosition}" placeholder="Enter text..." maxlength="10" value="${escapeHtml(textValue)}">
                     <div class="icon-text">Switch ${currentIconPosition}</div>
                 `;
                         option.classList.add('selected');
